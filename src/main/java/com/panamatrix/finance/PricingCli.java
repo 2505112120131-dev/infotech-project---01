@@ -14,20 +14,20 @@ public class PricingCli {
         var portfolio = PortfolioPricer.randomPortfolio(count, 42);
 
         // Warm-up: Java gets faster after running the code a few times
-        for (int i = 0; i < 10; i++) {
-            PortfolioPricer.priceAll(portfolio);
+        for (int i = 0; i < 100; i++) {
+            VectorGreeks.priceAll(portfolio);
         }
 
         double[] millis = new double[20];
         for (int i = 0; i < millis.length; i++) {
             long start = System.nanoTime();
-            PortfolioPricer.priceAll(portfolio);
+            VectorGreeks.priceAll(portfolio);
             millis[i] = (System.nanoTime() - start) / 1_000_000.0;
         }
         Arrays.sort(millis);
         double median = (millis[9] + millis[10]) / 2;
 
-        System.out.println("===== PanamaMatrix Pricing Report =====");
+        System.out.println("===== PanamaMatrix Pricing Report (SIMD) =====");
         System.out.printf("Options priced : %,d%n", count);
         System.out.printf("Best latency   : %.2f ms%n", millis[0]);
         System.out.printf("Median latency : %.2f ms%n", median);
